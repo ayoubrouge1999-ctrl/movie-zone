@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>MOVIE ZONE</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--gold:#d9b568;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f2ed;font-family:Arial,Tahoma,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0d0c0b;border-bottom:1px solid #28231b;padding:16px 5vw;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:25px;font-weight:900;letter-spacing:2px}.brand span{color:var(--gold)}
+button,input{font:inherit}button{cursor:pointer;border:1px solid #66532e;background:#1b1710;color:#f0dcae;border-radius:13px;padding:12px 17px}
+button:hover{background:#302414}.hero{text-align:center;padding:48px 6vw 28px;background:radial-gradient(ellipse at 75% 0%,#49351a 0%,#17120d 36%,#090909 75%)}
+.hero h1{font-size:clamp(29px,6vw,48px);line-height:1.5;margin:0 auto 12px;max-width:750px}.hero p{color:#bbb;font-size:18px;line-height:1.8;margin:12px auto 28px}
+.search{max-width:650px;margin:auto;display:flex;gap:10px}.search input{flex:1;min-width:0;background:#1a1a1a;color:#fff;border:1px solid #444;border-radius:14px;padding:16px;font-size:17px;outline:none}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:28px auto 0}.controls button.active{background:var(--gold);color:#15110a;border-color:var(--gold)}
+main{max-width:1100px;margin:auto;padding:20px 5vw 65px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0 22px}
+.section-head h2{font-size:28px;margin:0}.count{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:18px}
+.card{overflow:hidden;border:1px solid #39342c;border-radius:18px;background:#151515;min-width:0}
+.poster{height:250px;background:linear-gradient(145deg,#40301b,#17130f 70%);display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:var(--gold);font-size:23px;font-weight:bold;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}.info{padding:14px}.title{font-size:18px;font-weight:bold;line-height:1.5;overflow-wrap:anywhere}
+.meta{color:var(--muted);margin-top:8px;font-size:14px}.status{text-align:center;color:var(--muted);padding:35px 10px;line-height:1.8}
+footer{text-align:center;color:#777;border-top:1px solid #292929;padding:28px 12px}
+@media(max-width:420px){.poster{height:205px}.grid{gap:12px}.brand{font-size:21px}.hero{padding-top:35px}}
+</style></head>
+<body>
+<header><button id="languageBtn" type="button">Français</button><div class="brand">MOVIE <span>ZONE</span></div></header>
+<section class="hero">
+<h1 id="heroTitle">اكتشف عالم الأفلام والمسلسلات</h1><p id="heroSubtitle">ابحث في مكتبتنا واعثر على عنوانك المفضل</p>
+<form class="search" id="searchForm"><button id="searchBtn" type="submit">بحث</button><input id="searchInput" type="search" placeholder="ابحث عن فيلم أو مسلسل..." autocomplete="off"></form>
+<div class="controls"><button class="active" data-filter="all" id="allBtn">الكل</button><button data-filter="movie" id="moviesBtn">أفلام</button><button data-filter="series" id="seriesBtn">مسلسلات</button></div>
+</section>
+<main><div class="section-head"><h2 id="libraryTitle">المكتبة</h2><span class="count" id="countLabel"></span></div><div class="grid" id="catalogGrid"></div><div class="status" id="status" aria-live="polite">جارٍ تحميل المكتبة...</div></main>
+<footer>MOVIE ZONE · Catalogue des films et séries</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://ehatmmwisothdhqmbzde.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_-qTXrRQUPTKP8n1vlMk8bg_ufB7vSKu";
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let catalog=[], language="ar", filter="all";
+const words={
+ar:{language:"Français",hero:"اكتشف عالم الأفلام والمسلسلات",subtitle:"ابحث في مكتبتنا واعثر على عنوانك المفضل",placeholder:"ابحث عن فيلم أو مسلسل...",search:"بحث",all:"الكل",movies:"أفلام",series:"مسلسلات",library:"المكتبة",movie:"فيلم",serie:"مسلسل",loading:"جارٍ تحميل المكتبة...",empty:"لا توجد عناوين في المكتبة حالياً.",noMatch:"لم يتم العثور على نتائج مطابقة.",error:"تعذر تحميل المكتبة. تحقق من اتصال الإنترنت وإعدادات Supabase."},
+fr:{language:"العربية",hero:"Découvrez l’univers des films et des séries",subtitle:"Recherchez dans notre catalogue et trouvez votre titre préféré",placeholder:"Rechercher un film ou une série...",search:"Rechercher",all:"Tout",movies:"Films",series:"Séries",library:"Bibliothèque",movie:"Film",serie:"Série",loading:"Chargement du catalogue...",empty:"Aucun titre dans le catalogue pour le moment.",noMatch:"Aucun résultat correspondant.",error:"Impossible de charger le catalogue. Vérifiez Internet et les paramètres Supabase."}
+};
+function titleFor(item){return language==="fr"?(item.title_fr||item.title_ar||""):(item.title_ar||item.title_fr||"")}
+function render(){
+ const t=words[language],query=document.getElementById("searchInput").value.trim().toLocaleLowerCase();
+ const results=catalog.filter(item=>{const ok=filter==="all"||item.type===filter;const s=[item.title_ar,item.title_fr].filter(Boolean).join(" ").toLocaleLowerCase();return ok&&s.includes(query)});
+ const grid=document.getElementById("catalogGrid");grid.innerHTML="";
+ document.getElementById("countLabel").textContent=language==="ar"?`${results.length} عنوان`:`${results.length} titre${results.length===1?"":"s"}`;
+ results.forEach(item=>{
+  const card=document.createElement("article");card.className="card";
+  const poster=document.createElement("div");poster.className="poster";
+  if(item.poster_url){const img=document.createElement("img");img.src=item.poster_url;img.alt=titleFor(item);img.loading="lazy";img.onerror=()=>{poster.textContent=titleFor(item)};poster.appendChild(img)}else poster.textContent=titleFor(item);
+  const info=document.createElement("div");info.className="info";const title=document.createElement("div");title.className="title";title.textContent=titleFor(item);
+  const meta=document.createElement("div");meta.className="meta";meta.textContent=(item.type==="movie"?t.movie:t.serie)+(item.release_year?" · "+item.release_year:"");
+  info.append(title,meta);card.append(poster,info);grid.appendChild(card);
+ });
+ const status=document.getElementById("status");status.textContent=results.length?"":(catalog.length?t.noMatch:t.empty);status.style.display=results.length?"none":"block";
+}
+function updateLanguage(){
+ const t=words[language];document.documentElement.lang=language;document.documentElement.dir=language==="ar"?"rtl":"ltr";
+ document.getElementById("languageBtn").textContent=t.language;document.getElementById("heroTitle").textContent=t.hero;document.getElementById("heroSubtitle").textContent=t.subtitle;
+ document.getElementById("searchInput").placeholder=t.placeholder;document.getElementById("searchBtn").textContent=t.search;
+ document.getElementById("allBtn").textContent=t.all;document.getElementById("moviesBtn").textContent=t.movies;document.getElementById("seriesBtn").textContent=t.series;document.getElementById("libraryTitle").textContent=t.library;render();
+}
+document.getElementById("languageBtn").addEventListener("click",()=>{language=language==="ar"?"fr":"ar";updateLanguage()});
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));render()}));
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();render()});
+document.getElementById("searchInput").addEventListener("input",render);
+async function loadCatalog(){
+ const status=document.getElementById("status");status.textContent=words[language].loading;
+ try{const {data,error}=await client.from("catalog").select("id,title_ar,title_fr,type,release_year,poster_url").order("created_at",{ascending:false});if(error)throw error;catalog=data||[];render()}
+ catch(error){console.error("MOVIE ZONE Supabase error:",error);status.textContent=words[language].error;status.style.display="block"}
+}
+updateLanguage();loadCatalog();
+</script></body></html>
