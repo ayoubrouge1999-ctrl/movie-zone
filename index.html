@@ -1,92 +1,394 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>MOVIE ZONE</title>
-<style>
-:root{--bg:#090909;--panel:#151515;--muted:#aaa;--gold:#d6ad63;--line:#292929}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Arial,Tahoma,sans-serif}
-header{padding:18px 5vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#0d0d0d;position:sticky;top:0;z-index:3}
-.brand{font-size:24px;font-weight:900;letter-spacing:2px}.brand span{color:var(--gold)}
-button,input,select{font:inherit}button{cursor:pointer;border:1px solid #66502e;background:#1b1710;color:#f4dfb8;padding:10px 14px;border-radius:9px}
-button:hover{background:#302414}
-.hero{padding:48px 6vw 30px;background:radial-gradient(ellipse at 80% 10%,#47351d 0,transparent 55%),#0b0b0b;text-align:center}
-.hero h1{font-size:clamp(29px,6vw,52px);margin:0 0 12px}.hero p{color:#c2c2c2;margin:0 0 24px}
-.search{max-width:650px;margin:auto;display:flex;gap:8px}.search input{flex:1;min-width:0}
-input,select{background:#1a1a1a;color:white;border:1px solid #393939;border-radius:9px;padding:13px}
-.controls,.admin-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:18px}
-.controls button.active{background:var(--gold);color:#111;border-color:var(--gold);font-weight:bold}
-main{max-width:1200px;margin:auto;padding:8px 22px 50px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:10px 0 18px}.section-title h2{font-size:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.poster{aspect-ratio:2/3;background:linear-gradient(135deg,#29231b,#111);display:flex;align-items:center;justify-content:center;color:#c9a66b;text-align:center;padding:12px;font-weight:bold;font-size:20px}
-.poster img{width:100%;height:100%;object-fit:cover}
-.info{padding:12px}.info h3{font-size:15px;margin:0 0 7px}.meta{color:var(--muted);font-size:12px}
-.empty{color:var(--muted);text-align:center;padding:45px}
-footer{text-align:center;color:#777;border-top:1px solid var(--line);padding:22px;font-size:12px}
-dialog{background:#151515;color:white;border:1px solid #57472c;border-radius:14px;width:min(92%,480px);padding:22px}
-dialog::backdrop{background:#000b}.form{display:grid;gap:11px}.form h2{margin-top:0}.form label{font-size:13px;color:#ccc}
-@media(max-width:520px){header{padding:15px}.brand{font-size:20px}.hero{padding-top:36px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>MOVIE ZONE</title>
+  <style>
+    :root {
+      --bg: #090909;
+      --panel: #151515;
+      --gold: #d6ad63;
+      --gold-dark: #6b532e;
+      --text: #f5f1e9;
+      --muted: #aaa39a;
+      --line: #302a21;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Tahoma, sans-serif;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 17px 5%;
+      background: #0d0d0d;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 23px; font-weight: 900; letter-spacing: 1.5px; }
+    .brand span { color: var(--gold); }
+    button, input, select { font: inherit; }
+    button {
+      border: 1px solid var(--gold-dark);
+      border-radius: 10px;
+      padding: 11px 15px;
+      color: #f5dfb8;
+      background: #1c1811;
+      cursor: pointer;
+    }
+    button:active { transform: scale(.98); }
+    .hero {
+      padding: 48px 6% 32px;
+      text-align: center;
+      background: radial-gradient(ellipse at 78% 8%, #49371e 0, transparent 55%), #0b0b0b;
+    }
+    .hero h1 { margin: 0 0 13px; font-size: clamp(29px, 6vw, 48px); }
+    .hero p { color: #c4bdb3; margin: 0 0 24px; }
+    .search {
+      display: flex;
+      gap: 9px;
+      width: min(100%, 650px);
+      margin: auto;
+    }
+    input, select {
+      width: 100%;
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid #39342d;
+      border-radius: 9px;
+      color: white;
+      background: #191919;
+    }
+    .search input { flex: 1; }
+    .filters, .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 19px 12px;
+    }
+    .filters button.active {
+      color: #111;
+      background: var(--gold);
+      border-color: var(--gold);
+      font-weight: bold;
+    }
+    main { max-width: 1150px; margin: auto; padding: 8px 20px 48px; }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 12px 0 18px;
+    }
+    .section-heading h2 { margin: 0; font-size: 21px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 17px;
+    }
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+    .poster {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 2 / 3;
+      padding: 12px;
+      color: var(--gold);
+      text-align: center;
+      font-size: 19px;
+      font-weight: bold;
+      background: linear-gradient(145deg, #342a1c, #111);
+    }
+    .poster img { width: 100%; height: 100%; object-fit: cover; }
+    .info { padding: 11px; }
+    .info h3 { margin: 0 0 7px; font-size: 15px; overflow-wrap: anywhere; }
+    .empty { padding: 42px 12px; color: var(--muted); text-align: center; }
+    footer {
+      padding: 22px 12px;
+      border-top: 1px solid var(--line);
+      color: #777;
+      text-align: center;
+      font-size: 12px;
+    }
+    dialog {
+      width: min(92%, 480px);
+      padding: 22px;
+      color: var(--text);
+      background: #151515;
+      border: 1px solid var(--gold-dark);
+      border-radius: 14px;
+    }
+    dialog::backdrop { background: #000b; }
+    .form { display: grid; gap: 11px; }
+    .form h2 { margin: 0 0 5px; }
+    .form label { color: #ccc; font-size: 13px; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 8px; }
+    @media (max-width: 520px) {
+      header { padding: 14px; }
+      .brand { font-size: 20px; }
+      .hero { padding-top: 36px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    }
+  </style>
 </head>
 <body>
-<header><div class="brand">MOVIE <span>ZONE</span></div><button id="langBtn">Français</button></header>
-<section class="hero">
-<h1 id="heroTitle">اكتشف عالم الأفلام والمسلسلات</h1>
-<p id="heroDesc">ابحث في مكتبتنا واعثر على عنوانك المفضل</p>
-<div class="search"><input id="search" placeholder="ابحث عن فيلم أو مسلسل..."><button id="searchBtn">بحث</button></div>
-</section>
-<div class="controls">
-<button class="active" data-filter="all" id="allBtn">الكل</button>
-<button data-filter="movie" id="moviesBtn">أفلام</button>
-<button data-filter="series" id="seriesBtn">مسلسلات</button>
-</div>
-<div class="admin-actions"><button id="adminBtn">إدارة المكتبة / Admin</button></div>
-<main><div class="section-title"><h2 id="catalogTitle">المكتبة</h2><span class="meta" id="count"></span></div><div class="grid" id="catalog"></div><div class="empty" id="empty" hidden>لا توجد نتائج مطابقة.</div></main>
-<footer>MOVIE ZONE · Catalogue des films et séries</footer>
-<dialog id="adminDialog"><form class="form" id="addForm">
-<h2 id="adminTitle">إضافة عنوان جديد</h2>
-<label id="nameLabel">اسم الفيلم أو المسلسل</label><input id="itemName" required maxlength="80">
-<label id="typeLabel">النوع</label><select id="itemType"><option value="movie">فيلم</option><option value="series">مسلسل</option></select>
-<label id="yearLabel">سنة الإنتاج</label><input id="itemYear" type="number" min="1900" max="2100" placeholder="2024">
-<label id="imageLabel">رابط صورة الغلاف (اختياري)</label><input id="itemImage" type="url" placeholder="https://...">
-<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button type="button" id="closeAdmin">إغلاق</button><button type="submit" id="saveBtn">حفظ</button></div>
-<p class="meta" id="storageNote">نسخة تجريبية: البيانات محفوظة في هذا المتصفح فقط، وليست مشتركة بعد.</p>
-</form></dialog>
-<script>
-const examples=[
-{id:1,name:"Inception",type:"movie",year:"2010",image:"https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg"},
-{id:2,name:"Interstellar",type:"movie",year:"2014",image:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MBy8V6b.jpg"},
-{id:3,name:"Breaking Bad",type:"series",year:"2008",image:"https://image.tmdb.org/t/p/w500/3xnWaLQJegs1PULgBt8ggoyva9L.jpg"},
-{id:4,name:"Game of Thrones",type:"series",year:"2011",image:"https://image.tmdb.org/t/p/w500/1XS1 ç4d8d2n9Q5e9f8d}
-];
-let items=JSON.parse(localStorage.getItem("mz-items")||"null")||examples,filter="all",lang="ar";
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem("mz-items",JSON.stringify(items))}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){
-const q=$("search").value.trim().toLowerCase(),shown=items.filter(x=>(filter==="all"||x.type===filter)&&x.name.toLowerCase().includes(q));
-$("catalog").innerHTML=shown.map(x=>`<article class="card"><div class="poster">${x.image?`<img src="${esc(x.image)}" alt="${esc(x.name)}" onerror="this.style.display='none';this.parentElement.textContent='${esc(x.name)}'">`:esc(x.name)}</div><div class="info"><h3>${esc(x.name)}</h3><div class="meta">${x.type==="movie"?(lang==="ar"?"فيلم":"Film"):(lang==="ar"?"مسلسل":"Série")} · ${esc(x.year||"—")}</div></div></article>`).join("");
-$("count").textContent=shown.length+(lang==="ar"?" عنوان":" titres");$("empty").hidden=shown.length>0;
-}
-const T={
-ar:{heroTitle:"اكتشف عالم الأفلام والمسلسلات",heroDesc:"ابحث في مكتبتنا واعثر على عنوانك المفضل",search:"ابحث عن فيلم أو مسلسل...",searchBtn:"بحث",all:"الكل",movies:"أفلام",series:"مسلسلات",catalog:"المكتبة",admin:"إدارة المكتبة / Admin",adminTitle:"إضافة عنوان جديد",name:"اسم الفيلم أو المسلسل",type:"النوع",year:"سنة الإنتاج",image:"رابط صورة الغلاف (اختياري)",close:"إغلاق",save:"حفظ",note:"نسخة تجريبية: البيانات محفوظة في هذا المتصفح فقط، وليست مشتركة بعد.",empty:"لا توجد نتائج مطابقة.",lang:"Français"},
-fr:{heroTitle:"Découvrez films et séries",heroDesc:"Recherchez un titre dans notre catalogue",search:"Rechercher un film ou une série...",searchBtn:"Rechercher",all:"Tout",movies:"Films",series:"Séries",catalog:"Catalogue",admin:"Gérer le catalogue / Admin",adminTitle:"Ajouter un titre",name:"Nom du film ou de la série",type:"Type",year:"Année de sortie",image:"URL de l'affiche (facultatif)",close:"Fermer",save:"Enregistrer",note:"Version de démonstration : les données restent dans ce navigateur.",empty:"Aucun résultat.",lang:"العربية"}
-};
-function setLang(){
-let t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-const map={heroTitle:"heroTitle",heroDesc:"heroDesc",searchBtn:"searchBtn",allBtn:"all",moviesBtn:"movies",seriesBtn:"series",catalogTitle:"catalog",adminBtn:"admin",adminTitle:"adminTitle",nameLabel:"name",typeLabel:"type",yearLabel:"year",imageLabel:"image",closeAdmin:"close",saveBtn:"save",storageNote:"note",empty:"empty"};
-Object.entries(map).forEach(([id,k])=>$(id).textContent=t[k]);$("search").placeholder=t.search;$("langBtn").textContent=t.lang;
-document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));render();
-}
-$("langBtn").onclick=()=>{lang=lang==="ar"?"fr":"ar";setLang()};
-$("search").oninput=render;$("searchBtn").onclick=render;
-document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;setLang()});
-$("adminBtn").onclick=()=>$("adminDialog").showModal();$("closeAdmin").onclick=()=>$("adminDialog").close();
-$("addForm").onsubmit=e=>{e.preventDefault();items.unshift({id:Date.now(),name:$("itemName").value.trim(),type:$("itemType").value,year:$("itemYear").value,image:$("itemImage").value.trim()});save();$("addForm").reset();$("adminDialog").close();render()};
-setLang();
-</script>
-</body></html>
+  <header>
+    <div class="brand">MOVIE <span>ZONE</span></div>
+    <button id="languageButton" type="button">Français</button>
+  </header>
+
+  <section class="hero">
+    <h1 id="heroTitle">اكتشف عالم الأفلام والمسلسلات</h1>
+    <p id="heroDescription">ابحث في مكتبتنا واعثر على عنوانك المفضل</p>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="ابحث عن فيلم أو مسلسل..." autocomplete="off">
+      <button id="searchButton" type="button">بحث</button>
+    </div>
+  </section>
+
+  <nav class="filters" aria-label="تصنيف المكتبة">
+    <button type="button" class="active" data-filter="all" id="allButton">الكل</button>
+    <button type="button" data-filter="movie" id="moviesButton">أفلام</button>
+    <button type="button" data-filter="series" id="seriesButton">مسلسلات</button>
+  </nav>
+
+  <div class="admin-actions">
+    <button type="button" id="openAdminButton">إدارة المكتبة / Admin</button>
+  </div>
+
+  <main>
+    <div class="section-heading">
+      <h2 id="catalogHeading">المكتبة</h2>
+      <span class="muted" id="resultCount"></span>
+    </div>
+    <div class="grid" id="catalogGrid"></div>
+    <div class="empty" id="emptyMessage" hidden>لا توجد نتائج مطابقة.</div>
+  </main>
+
+  <footer>MOVIE ZONE · Catalogue des films et séries</footer>
+
+  <dialog id="adminDialog">
+    <form class="form" id="addItemForm">
+      <h2 id="dialogHeading">إضافة عنوان جديد</h2>
+
+      <label for="itemName" id="nameLabel">اسم الفيلم أو المسلسل</label>
+      <input id="itemName" type="text" maxlength="80" required>
+
+      <label for="itemType" id="typeLabel">النوع</label>
+      <select id="itemType">
+        <option value="movie">فيلم</option>
+        <option value="series">مسلسل</option>
+      </select>
+
+      <label for="itemYear" id="yearLabel">سنة الإنتاج</label>
+      <input id="itemYear" type="number" min="1900" max="2100" placeholder="2024">
+
+      <label for="itemImage" id="imageLabel">رابط صورة الغلاف (اختياري)</label>
+      <input id="itemImage" type="url" placeholder="https://...">
+
+      <div class="form-actions">
+        <button type="button" id="closeDialogButton">إغلاق</button>
+        <button type="submit" id="saveItemButton">حفظ</button>
+      </div>
+      <p class="muted" id="storageMessage">
+        نسخة تجريبية: البيانات محفوظة في هذا المتصفح فقط، وليست مشتركة مع الزبائن بعد.
+      </p>
+    </form>
+  </dialog>
+
+  <script>
+    "use strict";
+
+    const sampleItems = [
+      { id: 1, name: "Inception", type: "movie", year: "2010", image: "" },
+      { id: 2, name: "Interstellar", type: "movie", year: "2014", image: "" },
+      { id: 3, name: "Breaking Bad", type: "series", year: "2008", image: "" },
+      { id: 4, name: "Game of Thrones", type: "series", year: "2011", image: "" }
+    ];
+
+    const translations = {
+      ar: {
+        heroTitle: "اكتشف عالم الأفلام والمسلسلات",
+        heroDescription: "ابحث في مكتبتنا واعثر على عنوانك المفضل",
+        searchPlaceholder: "ابحث عن فيلم أو مسلسل...",
+        searchButton: "بحث",
+        all: "الكل", movies: "أفلام", series: "مسلسلات",
+        catalog: "المكتبة", admin: "إدارة المكتبة / Admin",
+        dialog: "إضافة عنوان جديد", name: "اسم الفيلم أو المسلسل",
+        type: "النوع", year: "سنة الإنتاج", image: "رابط صورة الغلاف (اختياري)",
+        close: "إغلاق", save: "حفظ",
+        note: "نسخة تجريبية: البيانات محفوظة في هذا المتصفح فقط، وليست مشتركة مع الزبائن بعد.",
+        empty: "لا توجد نتائج مطابقة.", language: "Français",
+        movie: "فيلم", serie: "مسلسل", count: "عنوان"
+      },
+      fr: {
+        heroTitle: "Découvrez films et séries",
+        heroDescription: "Recherchez un titre dans notre catalogue",
+        searchPlaceholder: "Rechercher un film ou une série...",
+        searchButton: "Rechercher",
+        all: "Tout", movies: "Films", series: "Séries",
+        catalog: "Catalogue", admin: "Gérer le catalogue / Admin",
+        dialog: "Ajouter un titre", name: "Nom du film ou de la série",
+        type: "Type", year: "Année de sortie", image: "URL de l'affiche (facultatif)",
+        close: "Fermer", save: "Enregistrer",
+        note: "Version de démonstration : les données restent dans ce navigateur uniquement.",
+        empty: "Aucun résultat.", language: "العربية",
+        movie: "Film", serie: "Série", count: "titres"
+      }
+    };
+
+    const element = (id) => document.getElementById(id);
+    let language = "ar";
+    let activeFilter = "all";
+    let items = loadItems();
+
+    function loadItems() {
+      try {
+        const saved = localStorage.getItem("movie-zone-items");
+        return saved ? JSON.parse(saved) : sampleItems.slice();
+      } catch (error) {
+        return sampleItems.slice();
+      }
+    }
+
+    function saveItems() {
+      try {
+        localStorage.setItem("movie-zone-items", JSON.stringify(items));
+      } catch (error) {
+        alert("تعذر حفظ البيانات في هذا المتصفح.");
+      }
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, function (character) {
+        const replacements = {
+          "&": "&amp;", "<": "&lt;", ">": "&gt;",
+          '"': "&quot;", "'": "&#39;"
+        };
+        return replacements[character];
+      });
+    }
+
+    function renderCatalog() {
+      const query = element("searchInput").value.trim().toLocaleLowerCase();
+      const visibleItems = items.filter(function (item) {
+        const matchesType = activeFilter === "all" || item.type === activeFilter;
+        const matchesSearch = item.name.toLocaleLowerCase().includes(query);
+        return matchesType && matchesSearch;
+      });
+
+      element("catalogGrid").innerHTML = visibleItems.map(function (item) {
+        const typeText = item.type === "movie"
+          ? translations[language].movie
+          : translations[language].serie;
+        const yearText = item.year ? escapeHTML(item.year) : "—";
+        const imageMarkup = item.image
+          ? '<img src="' + escapeHTML(item.image) + '" alt="' + escapeHTML(item.name) + '">'
+          : escapeHTML(item.name);
+
+        return '<article class="card">' +
+          '<div class="poster">' + imageMarkup + '</div>' +
+          '<div class="info"><h3>' + escapeHTML(item.name) + '</h3>' +
+          '<div class="muted">' + typeText + ' · ' + yearText + '</div></div>' +
+          '</article>';
+      }).join("");
+
+      element("resultCount").textContent =
+        visibleItems.length + " " + translations[language].count;
+      element("emptyMessage").hidden = visibleItems.length !== 0;
+    }
+
+    function setLanguage() {
+      const text = translations[language];
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+      element("heroTitle").textContent = text.heroTitle;
+      element("heroDescription").textContent = text.heroDescription;
+      element("searchInput").placeholder = text.searchPlaceholder;
+      element("searchButton").textContent = text.searchButton;
+      element("allButton").textContent = text.all;
+      element("moviesButton").textContent = text.movies;
+      element("seriesButton").textContent = text.series;
+      element("catalogHeading").textContent = text.catalog;
+      element("openAdminButton").textContent = text.admin;
+      element("dialogHeading").textContent = text.dialog;
+      element("nameLabel").textContent = text.name;
+      element("typeLabel").textContent = text.type;
+      element("yearLabel").textContent = text.year;
+      element("imageLabel").textContent = text.image;
+      element("closeDialogButton").textContent = text.close;
+      element("saveItemButton").textContent = text.save;
+      element("storageMessage").textContent = text.note;
+      element("emptyMessage").textContent = text.empty;
+      element("languageButton").textContent = text.language;
+
+      document.querySelectorAll("[data-filter]").forEach(function (button) {
+        button.classList.toggle("active", button.dataset.filter === activeFilter);
+      });
+      renderCatalog();
+    }
+
+    element("languageButton").addEventListener("click", function () {
+      language = language === "ar" ? "fr" : "ar";
+      setLanguage();
+    });
+
+    element("searchInput").addEventListener("input", renderCatalog);
+    element("searchButton").addEventListener("click", renderCatalog);
+
+    document.querySelectorAll("[data-filter]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        activeFilter = button.dataset.filter;
+        setLanguage();
+      });
+    });
+
+    element("openAdminButton").addEventListener("click", function () {
+      element("adminDialog").showModal();
+    });
+
+    element("closeDialogButton").addEventListener("click", function () {
+      element("adminDialog").close();
+    });
+
+    element("addItemForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = element("itemName").value.trim();
+      if (!name) return;
+
+      items.unshift({
+        id: Date.now(),
+        name: name,
+        type: element("itemType").value,
+        year: element("itemYear").value.trim(),
+        image: element("itemImage").value.trim()
+      });
+
+      saveItems();
+      element("addItemForm").reset();
+      element("adminDialog").close();
+      renderCatalog();
+    });
+
+    setLanguage();
+  </script>
+</body>
+</html>
